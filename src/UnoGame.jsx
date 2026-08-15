@@ -375,8 +375,9 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
         </div>
         <div className="w-full h-px bg-slate-700 my-0.5 md:my-1"></div>
         <div className="flex flex-col items-center justify-center w-full">
+          {/* CHANGE THE FONT SIZE HERE 👇 */}
           <span
-            className={`font-mono text-[14px] md:text-[24px] font-bold tracking-widest ${timeLeft <= 5 ? "text-red-500 animate-pulse" : "text-white"}`}
+            className={`font-mono text-[10px] md:text-[18px] font-bold tracking-widest ${timeLeft <= 5 ? "text-red-500 animate-pulse" : "text-white"}`}
           >
             00:{timeLeft.toString().padStart(2, "0")}
           </span>
