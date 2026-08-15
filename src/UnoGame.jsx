@@ -60,25 +60,25 @@ const UnoCard = ({ card, onClick, isPlayable = true }) => {
   return (
     <div
       onClick={() => onClick && onClick(card)}
-      className={`relative shrink-0 w-16 h-24 sm:w-20 sm:h-32 md:w-24 md:h-36 rounded-lg md:rounded-xl border-[2px] md:border-[3px] flex flex-col justify-between p-1 md:p-1.5 cursor-pointer select-none transition-all duration-200 ${bgClass} ${
+      className={`relative shrink-0 w-12 h-16 sm:w-14 sm:h-20 lg:w-20 lg:h-32 xl:w-24 xl:h-36 rounded-md lg:rounded-xl border-[2px] lg:border-[3px] flex flex-col justify-between p-0.5 lg:p-1.5 cursor-pointer select-none transition-all duration-200 ${bgClass} ${
         !isPlayable
           ? "brightness-[0.4] cursor-not-allowed border-neutral-600"
           : "border-amber-400 shadow-[0_8px_15px_rgba(0,0,0,0.6)] hover:shadow-[0_12px_25px_rgba(0,0,0,0.8)] hover:-translate-y-2"
       }`}
     >
-      <div className="text-amber-100 font-serif font-black text-[10px] md:text-sm leading-none drop-shadow-md">
+      <div className="text-amber-100 font-serif font-black text-[8px] lg:text-sm leading-none drop-shadow-md">
         {displayValue}
       </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[55%] bg-[#FDFBF7] rounded-[50%] flex items-center justify-center shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] border-2 border-amber-500/50">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[55%] bg-[#FDFBF7] rounded-[50%] flex items-center justify-center shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] border lg:border-2 border-amber-500/50">
         <div
-          className={`font-serif font-black text-xl sm:text-2xl md:text-3xl tracking-tighter ${isWild ? "bg-gradient-to-br from-red-600 via-yellow-600 to-blue-600 text-transparent bg-clip-text" : innerTextClass}`}
+          className={`font-serif font-black text-sm sm:text-lg lg:text-3xl tracking-tighter ${isWild ? "bg-gradient-to-br from-red-600 via-yellow-600 to-blue-600 text-transparent bg-clip-text" : innerTextClass}`}
         >
           {displayValue}
         </div>
       </div>
 
-      <div className="text-amber-100 font-serif font-black text-[10px] md:text-sm leading-none rotate-180 drop-shadow-md">
+      <div className="text-amber-100 font-serif font-black text-[8px] lg:text-sm leading-none rotate-180 drop-shadow-md">
         {displayValue}
       </div>
     </div>
@@ -462,7 +462,7 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
       {/* CENTER TABLE AREA */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-10 overflow-hidden pt-[2vh]">
         {/* COMPACT DISCARD SPREAD */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-24 md:w-24 md:h-36 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-16 sm:w-14 sm:h-20 lg:w-20 lg:h-32 xl:w-24 xl:h-36 pointer-events-none">
           <AnimatePresence>
             {visibleDiscardPile.map((card, index) => {
               const isTopCard = index === visibleDiscardPile.length - 1;
@@ -485,7 +485,7 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
                   }}
                   transition={{ type: "spring", stiffness: 250, damping: 25 }}
                   style={{ zIndex: isTopCard ? 200 : index }}
-                  className="absolute top-1/2 left-1/2 w-16 h-24 md:w-24 md:h-36 -translate-x-1/2 -translate-y-1/2"
+                  className="absolute top-1/2 left-1/2 w-12 h-16 sm:w-14 sm:h-20 lg:w-20 lg:h-32 xl:w-24 xl:h-36 -translate-x-1/2 -translate-y-1/2"
                 >
                   <div
                     className={`w-full h-full transition-all duration-300 ${isTopCard ? "shadow-[0_0_40px_rgba(251,191,36,0.6)] ring-2 ring-amber-300 rounded-xl" : "shadow-md"}`}
@@ -530,24 +530,24 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
           </button>
         </div>
 
-        <div className="flex justify-center relative w-full max-w-4xl h-32 sm:h-40 md:h-48 perspective-[1000px]">
+        <div className="flex justify-center relative w-full max-w-4xl h-24 sm:h-28 lg:h-40 xl:h-48 perspective-[1000px]">
           <AnimatePresence>
             {myHand.map((card, index) => {
               const { angle, yOffset } = getCardTransform(index, myHand.length);
 
-              // Dynamic, clean overlapping
+              // Dynamic, clean overlapping spacing adjustments
               const spacing =
                 myHand.length > 15
                   ? isMobile
-                    ? -35
-                    : -65
+                    ? -20
+                    : -55
                   : myHand.length > 8
                     ? isMobile
-                      ? -25
-                      : -45
+                      ? -12
+                      : -35
                     : isMobile
-                      ? -15
-                      : -25;
+                      ? -6
+                      : -15;
 
               const isOriginallyWild = card.color === "wild";
               let isValidMove = false;
@@ -604,7 +604,7 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
       <button
         type="button"
         onClick={handleDrawCard}
-        className="absolute top-[28%] left-[20%] md:top-[30%] md:left-[22%] -translate-x-1/2 -translate-y-1/2 w-16 h-24 md:w-24 md:h-36 z-[9999] cursor-pointer hover:scale-105 active:scale-95 transition-transform shadow-2xl focus:outline-none"
+        className="absolute top-[25%] left-[15%] lg:top-[30%] lg:left-[22%] -translate-x-1/2 -translate-y-1/2 w-12 h-16 sm:w-14 sm:h-20 lg:w-20 lg:h-32 xl:w-24 xl:h-36 z-[9999] cursor-pointer hover:scale-105 active:scale-95 transition-transform shadow-2xl focus:outline-none"
       >
         <div
           className={`w-full h-full border-[2px] md:border-[3px] rounded-lg md:rounded-xl flex flex-col items-center justify-center transition-all duration-200 ${
@@ -614,7 +614,7 @@ const UnoGame = ({ socket, roomData, playerInfo }) => {
           }`}
         >
           <div className="w-[80%] h-[80%] border border-dashed border-white/30 rounded-md md:rounded-lg flex items-center justify-center bg-slate-900 pointer-events-none">
-            <span className="text-amber-500 font-serif font-black -rotate-45 text-xs md:text-lg tracking-widest">
+            <span className="text-amber-500 font-serif font-black -rotate-45 text-[10px] lg:text-sm tracking-widest">
               DRAW
             </span>
           </div>
