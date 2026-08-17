@@ -1,16 +1,16 @@
-# React + Vite
+# 🃏 Uno No Mercy (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Play the live game here:** [uno-frontend-murex.vercel.app](https://uno-frontend-murex.vercel.app)
 
-Currently, two official plugins are available:
+### About This Project
+This is the frontend client for a real-time, multiplayer Uno game built for my portfolio. It features a custom casino-themed UI, fluid Framer Motion animations, and full mobile responsiveness optimized for both portrait and landscape orientations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 🔗 Architecture & Backend
+This repository contains the **React UI** only. 
+The real-time game logic, room management, and Socket.io server are handled in a separate repository.
 
-## React Compiler
+👉 **[Click here to view the Backend Server Code](https://github.com/airaf7/uno-backend)**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Tech Stack
+* **Frontend:** React.js, Tailwind CSS, Framer Motion
+* **Deployment:** Vercel
